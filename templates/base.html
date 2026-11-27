@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Support{% endblock %} · Student Support Service</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="{{ url_for('auth.home') }}"><span class="logo" aria-hidden="true">S</span> Student Support</a>
+    <nav aria-label="Main">
+      {% if g.user %}
+        <a href="{{ url_for('cases.list_cases') }}">{{ 'My requests' if g.user.role == 'student' else 'Cases' }}</a>
+        {% if g.user.role == 'student' %}<a href="{{ url_for('cases.new_case') }}">New request</a>{% endif %}
+        {% if g.user.role == 'admin' %}
+          <a href="{{ url_for('admin.users') }}">Users</a>
+          <a href="{{ url_for('admin.audit_log') }}">Audit log</a>
+        {% endif %}
+        <a href="{{ url_for('auth.change_password') }}">Password</a>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="link" type="submit">Log out ({{ g.user.full_name.split(' ')[0] }})</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Log in</a>
+        <a href="{{ url_for('auth.register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}" role="status">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="wrap foot">
+  Confidential service. If you are in immediate danger call <strong>999</strong>. This service is not monitored 24/7.
+</footer>
+</body>
+</html>

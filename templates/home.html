@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Support, when you need it.</h1>
+  <p>Tell the Student Support Service what's going on - academic, financial, wellbeing, disability or accommodation - and follow your request in one secure place.</p>
+  <p><a class="btn" href="{{ url_for('auth.register') }}">Create an account</a> <a class="btn ghost" href="{{ url_for('auth.login') }}">Log in</a></p>
+</section>
+<section class="grid3">
+  <div class="card"><h3>Private by design</h3><p>Your request text is encrypted in storage and only you and the staff handling your case can read it.</p></div>
+  <div class="card"><h3>Track progress</h3><p>See your case status and replies from staff without chasing emails.</p></div>
+  <div class="card"><h3>Accountable</h3><p>Every access to a case is recorded in a tamper-evident audit log.</p></div>
+</section>
+{% endblock %}

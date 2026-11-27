@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Create a student account</h1>
+  {{ field_error(errors, 'form') }}
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="full_name">Full name</label>
+    <input id="full_name" name="full_name" value="{{ form.get('full_name','') }}" required maxlength="100" autocomplete="name">
+    {{ field_error(errors, 'full_name') }}
+    <label for="student_id">Student ID (6-10 digits)</label>
+    <input id="student_id" name="student_id" value="{{ form.get('student_id','') }}" required inputmode="numeric" maxlength="10">
+    {{ field_error(errors, 'student_id') }}
+    <label for="course">Course</label>
+    <input id="course" name="course" value="{{ form.get('course','') }}" required maxlength="120">
+    {{ field_error(errors, 'course') }}
+    <label for="email">University email</label>
+    <input id="email" name="email" type="email" value="{{ form.get('email','') }}" required maxlength="254" autocomplete="email">
+    {{ field_error(errors, 'email') }}
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required autocomplete="new-password" maxlength="128">
+    <p class="hint">At least 12 characters, with letters and numbers.</p>
+    {{ field_error(errors, 'password') }}
+    <label for="confirm">Confirm password</label>
+    <input id="confirm" name="confirm" type="password" required autocomplete="new-password" maxlength="128">
+    {{ field_error(errors, 'confirm') }}
+    <button class="btn" type="submit">Create account</button>
+  </form>
+</section>
+{% endblock %}

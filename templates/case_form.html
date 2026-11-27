@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error %}
+{% block title %}{{ 'Edit request' if editing else 'New request' }}{% endblock %}
+{% block content %}
+<section class="card narrow wide">
+  <h1>{{ 'Edit your request' if editing else 'Submit a support request' }}</h1>
+  {% if not editing %}<p class="flash info">Please don't include passwords or bank details. If you are in immediate danger call 999.</p>{% endif %}
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="category">Category</label>
+    <select id="category" name="category" required>
+      <option value="">Choose...</option>
+      {% for c in categories %}<option {{ 'selected' if form.get('category') == c }}>{{ c }}</option>{% endfor %}
+    </select>
+    {{ field_error(errors, 'category') }}
+    <label for="subject">Subject</label>
+    <input id="subject" name="subject" value="{{ form.get('subject','') }}" required maxlength="120">
+    {{ field_error(errors, 'subject') }}
+    <label for="description">Describe what you need help with</label>
+    <textarea id="description" name="description" rows="8" required maxlength="4000">{{ form.get('description','') }}</textarea>
+    {{ field_error(errors, 'description') }}
+    <button class="btn" type="submit">{{ 'Save changes' if editing else 'Submit request' }}</button>
+    <a class="btn ghost" href="{{ url_for('cases.list_cases') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

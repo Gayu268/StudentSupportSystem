@@ -1,0 +1,12 @@
+{# Reusable bits. Jinja auto-escapes every value, which prevents stored/reflected XSS. #}
+{% macro field_error(errors, name) %}{% if errors and errors.get(name) %}<p class="error" role="alert">{{ errors[name] }}</p>{% endif %}{% endmacro %}
+{% macro badge(text) %}<span class="badge b-{{ text|lower|replace(' ', '-') }}">{{ text }}</span>{% endmacro %}
+{% macro pager(page, pages, endpoint, params) %}
+  {% if pages > 1 %}
+  <nav class="pager" aria-label="Pages">
+    {% if page > 1 %}<a href="{{ url_for(endpoint, page=page-1, **params) }}">&larr; Previous</a>{% endif %}
+    <span>Page {{ page }} of {{ pages }}</span>
+    {% if page < pages %}<a href="{{ url_for(endpoint, page=page+1, **params) }}">Next &rarr;</a>{% endif %}
+  </nav>
+  {% endif %}
+{% endmacro %}
