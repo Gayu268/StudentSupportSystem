@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error %}
+{% block title %}{{ 'Password reset' if reset_for else 'Add user' }}{% endblock %}
+{% block content %}
+<section class="card narrow wide">
+  {% if temp_password %}
+    <h1>{{ 'Password reset for ' ~ reset_for.full_name if reset_for else 'User created' }}</h1>
+    <p>One-time password (shown only now - copy it and pass it on securely):</p>
+    <p class="secret">{{ temp_password }}</p>
+    <p class="muted">The user must change it at first login.</p>
+    <a class="btn" href="{{ url_for('admin.users') }}">Back to users</a>
+  {% endif %}
+  {% if not reset_for %}
+  <h1>{{ 'Add another user' if temp_password else 'Add user' }}</h1>
+  {{ field_error(errors, 'form') }}
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="full_name">Full name</label>
+    <input id="full_name" name="full_name" value="{{ form.get('full_name','') }}" required maxlength="100">{{ field_error(errors, 'full_name') }}
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" value="{{ form.get('email','') }}" required maxlength="254">{{ field_error(errors, 'email') }}
+    <label for="role">Role</label>
+    <select id="role" name="role">{% for r in roles %}<option {{ 'selected' if form.get('role') == r }}>{{ r }}</option>{% endfor %}</select>{{ field_error(errors, 'role') }}
+    <label for="student_id">Student ID (students only)</label>
+    <input id="student_id" name="student_id" value="{{ form.get('student_id','') }}" maxlength="10">{{ field_error(errors, 'student_id') }}
+    <label for="course">Course (students only)</label>
+    <input id="course" name="course" value="{{ form.get('course','') }}" maxlength="120">{{ field_error(errors, 'course') }}
+    <button class="btn" type="submit">Create user</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

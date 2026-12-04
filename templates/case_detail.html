@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}{{ case.ref }}{% endblock %}
+{% block content %}
+{% set student = people.get(case.student_user_id) %}
+<p><a href="{{ url_for('cases.list_cases') }}">&larr; Back</a></p>
+<div class="row between">
+  <h1>{{ case.ref }}: {{ case.subject }}</h1>
+  <div>{{ badge(case.status) }} {{ badge(case.priority) }}{% if case.archived %} <span class="badge b-closed">Archived</span>{% endif %}</div>
+</div>
+
+<div class="split">
+  <section class="card">
+    <dl class="meta">
+      <dt>Category</dt><dd>{{ case.category }}</dd>
+      <dt>Submitted</dt><dd>{{ case.submitted_at[:16]|replace('T', ' ') }} UTC</dd>
+      <dt>Last updated</dt><dd>{{ case.updated_at[:16]|replace('T', ' ') }} UTC</dd>
+      {% if g.user.role != 'student' and student %}
+        <dt>Student</dt><dd>{{ student.full_name }} ({{ student.student_id }})</dd>
+        <dt>Course</dt><dd>{{ student.course }}</dd>
+        <dt>Assigned</dt><dd>{{ people[case.assigned_staff_id].full_name if case.assigned_staff_id in people else 'Unassigned' }}</dd>
+      {% endif %}
+    </dl>
+    <h3>Description</h3>
+    <p class="prose">{{ case.description }}</p>
+
+    {% if g.user.role == 'student' and case.status == 'New' and not case.archived %}
+      <div class="row">
+        <a class="btn ghost small" href="{{ url_for('cases.edit_case', case_id=case.id) }}">Edit request</a>
+        <form method="post" action="{{ url_for('cases.withdraw', case_id=case.id) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn danger small" type="submit">Withdraw request</button>
+        </form>
+      </div>
+    {% endif %}
+  </section>
+
+  {% if g.user.role != 'student' and not case.archived %}
+  <aside class="card">
+    <h3>Manage case</h3>
+    <form method="post" action="{{ url_for('cases.staff_update', case_id=case.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="status">Status</label>
+      <select id="status" name="status">{% for s in statuses %}<option {{ 'selected' if s == case.status }}>{{ s }}</option>{% endfor %}</select>
+      <label for="priority">Priority</label>
+      <select id="priority" name="priority">{% for p in priorities %}<option {{ 'selected' if p == case.priority }}>{{ p }}</option>{% endfor %}</select>
+      <label for="assigned">Assigned to</label>
+      <select id="assigned" name="assigned">
+        <option value="">Unassigned</option>
+        {% for s in staff %}<option value="{{ s.id }}" {{ 'selected' if s.id == case.assigned_staff_id }}>{{ s.full_name }}{{ ' (you)' if s.id == g.user.id }}</option>{% endfor %}
+      </select>
+      <button class="btn small" type="submit">Save</button>
+    </form>
+    <form method="post" action="{{ url_for('cases.archive', case_id=case.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn ghost small" type="submit">Archive case</button>
+    </form>
+  </aside>
+  {% elif g.user.role == 'admin' and case.archived %}
+  <aside class="card">
+    <h3>Archived case</h3>
+    <form method="post" action="{{ url_for('cases.restore', case_id=case.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost small" type="submit">Restore</button></form>
+    <form method="post" action="{{ url_for('cases.delete', case_id=case.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn danger small" type="submit">Delete permanently</button></form>
+  </aside>
+  {% endif %}
+</div>
+
+<section class="card">
+  <h3>Conversation</h3>
+  {% if comments %}
+    <ul class="thread">
+    {% for c in comments %}
+      <li class="{{ 'internal' if c.visibility == 'internal' else '' }}">
+        <div class="who"><strong>{{ people[c.author_user_id].full_name if c.author_user_id in people else 'Unknown' }}</strong>
+          <span class="muted">{{ c.author_role }} &middot; {{ c.created_at[:16]|replace('T', ' ') }}</span>
+          {% if c.visibility == 'internal' %}<span class="badge b-internal">Internal note</span>{% endif %}</div>
+        <p class="prose">{{ c.body }}</p>
+      </li>
+    {% endfor %}
+    </ul>
+  {% else %}<p class="muted">No messages yet.</p>{% endif %}
+
+  {% if not case.archived and (g.user.role != 'student' or case.status != 'Closed') %}
+  <form method="post" action="{{ url_for('cases.add_comment', case_id=case.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="body">{{ 'Add a note or reply' if g.user.role != 'student' else 'Add a reply' }}</label>
+    <textarea id="body" name="body" rows="4" required maxlength="2000"></textarea>
+    {% if g.user.role != 'student' %}
+    <label for="visibility">Visible to</label>
+    <select id="visibility" name="visibility">
+      <option value="internal">Staff only (internal note)</option>
+      <option value="student">Student and staff</option>
+    </select>
+    {% endif %}
+    <button class="btn small" type="submit">Post</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

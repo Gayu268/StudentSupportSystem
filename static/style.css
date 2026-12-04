@@ -1,0 +1,80 @@
+/* Student Support Service - hand-written CSS (no inline styles so a strict CSP can be used). */
+:root{
+  --ink:#1b2430; --muted:#5d6b7c; --bg:#f4f6fa; --card:#fff; --line:#dfe4ec;
+  --brand:#1f4e8c; --brand-dark:#163a69; --accent:#0f9d8a; --danger:#c0392b; --ok:#1e8449;
+  --radius:12px; --shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06);
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;padding-top:1.5rem;padding-bottom:2rem}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 1.25rem}
+a{color:var(--brand)} a:hover{color:var(--brand-dark)}
+h1{font-size:1.7rem;margin:.2rem 0 1rem} h3{margin:1.2rem 0 .4rem}
+.skip{position:absolute;left:-999px} .skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:10}
+:focus-visible{outline:3px solid #8ab4f8;outline-offset:2px}
+
+.topbar{background:linear-gradient(90deg,var(--brand-dark),var(--brand));color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:.8rem;padding-bottom:.8rem}
+.brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem}
+.logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent);font-weight:800}
+.topbar nav{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+.topbar nav a,.topbar .link{color:#e8f0ff;text-decoration:none;font-size:.95rem;background:none;border:0;cursor:pointer;font:inherit;padding:0}
+.topbar nav a:hover,.topbar .link:hover{color:#fff;text-decoration:underline}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem 1.4rem;margin-bottom:1.1rem}
+.narrow{max-width:460px;margin:1.5rem auto} .narrow.wide{max-width:680px} .center{text-align:center}
+.hero{text-align:center;padding:3rem 1rem 2rem} .hero h1{font-size:2.4rem} .hero p{max-width:620px;margin:.5rem auto 1rem;color:var(--muted);font-size:1.1rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.split{display:grid;grid-template-columns:2fr 1fr;gap:1.1rem;align-items:start} @media(max-width:800px){.split{grid-template-columns:1fr}}
+.row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap} .between{justify-content:space-between}
+form.inline{display:inline}
+
+label{display:block;font-weight:600;margin:.9rem 0 .3rem;font-size:.92rem}
+input,select,textarea{width:100%;padding:.6rem .75rem;border:1px solid #c5ccd8;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)}
+input[type=checkbox]{width:auto} .check{display:flex;gap:.4rem;align-items:center;margin:0;font-weight:500}
+textarea{resize:vertical}
+.hint{color:var(--muted);font-size:.85rem;margin:.2rem 0 0} .muted{color:var(--muted);font-size:.9rem}
+.error{color:var(--danger);font-size:.88rem;margin:.25rem 0 0}
+
+.btn{display:inline-block;margin-top:1rem;padding:.6rem 1.1rem;border-radius:8px;border:1px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--brand-dark);color:#fff}
+.btn.ghost{background:#fff;color:var(--brand)} .btn.ghost:hover{background:#eef3fb;color:var(--brand-dark)}
+.btn.danger{background:#fff;color:var(--danger);border-color:var(--danger)} .btn.danger:hover{background:var(--danger);color:#fff}
+.btn.small{padding:.35rem .7rem;font-size:.88rem;margin-top:.6rem}
+.row .btn,td .btn{margin-top:0}
+
+.flash{padding:.7rem 1rem;border-radius:8px;margin-bottom:1rem;border:1px solid}
+.flash.success{background:#eafaf1;border-color:#a9dfbf;color:#145a32}
+.flash.error{background:#fdedec;border-color:#f5b7b1;color:#922b21}
+.flash.info{background:#eaf2fb;border-color:#b8d0ee;color:#1b4079}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin-bottom:1.1rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.7rem 1rem;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.stat .num{font-size:1.7rem;font-weight:800;color:var(--brand)}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto auto;gap:.6rem;align-items:center;padding:.8rem} .filters .btn{margin:0}
+@media(max-width:800px){.filters{grid-template-columns:1fr 1fr}}
+
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line);vertical-align:top;font-size:.93rem}
+th{background:#f0f3f9;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr:last-child td{border-bottom:0} tbody tr:hover{background:#fafbfe}
+
+.badge{display:inline-block;padding:.12rem .6rem;border-radius:999px;font-size:.78rem;font-weight:700;background:#e5e9f1;color:#37445a}
+.b-new{background:#dbeafe;color:#1e40af} .b-in-progress{background:#fef3c7;color:#92400e}
+.b-awaiting-student{background:#ede9fe;color:#5b21b6} .b-closed{background:#e5e7eb;color:#374151}
+.b-urgent{background:#fee2e2;color:#991b1b} .b-low{background:#ecfdf5;color:#065f46} .b-internal{background:#fde68a;color:#78350f}
+
+.meta{display:grid;grid-template-columns:130px 1fr;gap:.3rem .8rem;margin:0}
+.meta dt{color:var(--muted);font-size:.9rem} .meta dd{margin:0}
+.prose{white-space:pre-wrap;word-wrap:break-word}
+.thread{list-style:none;margin:0;padding:0}
+.thread li{border-left:4px solid var(--accent);background:#f7fbfa;padding:.6rem .9rem;margin:.7rem 0;border-radius:0 8px 8px 0}
+.thread li.internal{border-left-color:#d4a017;background:#fffbea}
+.thread p{margin:.3rem 0 0} .who{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.secret{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.2rem;background:#f0f3f9;padding:.7rem 1rem;border-radius:8px;word-break:break-all}
+.pager{display:flex;gap:1rem;justify-content:center;align-items:center;margin-top:1rem}
+.empty{text-align:center;color:var(--muted)}
+.foot{color:var(--muted);font-size:.85rem;padding-bottom:1.5rem;text-align:center}

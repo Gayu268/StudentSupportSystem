@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pager %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<h1>Audit log</h1>
+{% if chain_ok %}
+  <p class="flash success">Integrity check passed: {{ total }} entries, hash chain intact.</p>
+{% else %}
+  <p class="flash error">INTEGRITY WARNING: the audit chain is broken at entry #{{ bad_id }}. Investigate immediately.</p>
+{% endif %}
+<div class="tablewrap"><table>
+  <thead><tr><th>#</th><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Target</th><th>Detail</th><th>IP</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.id }}</td><td>{{ r.ts[:19]|replace('T',' ') }}</td><td>{{ r.actor_email or '-' }}{% if r.actor_role %} <span class="muted">({{ r.actor_role }})</span>{% endif %}</td>
+        <td>{{ r.action }}</td><td>{{ r.target or '' }}</td><td>{{ r.detail or '' }}</td><td>{{ r.ip or '' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{{ pager(page, pages, 'admin.audit_log', {}) }}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<div class="row between"><h1>User management</h1><a class="btn" href="{{ url_for('admin.new_user') }}">Add user</a></div>
+<div class="tablewrap"><table>
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last login</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.full_name }}{% if u.student_id %}<br><span class="muted">{{ u.student_id }}</span>{% endif %}</td>
+      <td>{{ u.email }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin.change_role', user_id=u.id) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <select name="role" aria-label="Role for {{ u.full_name }}">{% for r in ['student','staff','admin'] %}<option {{ 'selected' if r == u.role }}>{{ r }}</option>{% endfor %}</select>
+          <button class="btn ghost small" type="submit">Set</button>
+        </form>
+      </td>
+      <td>{{ 'Active' if u.is_active else 'Deactivated' }}{% if u.must_change_password %}<br><span class="muted">must change password</span>{% endif %}</td>
+      <td>{{ u.last_login_at[:16]|replace('T',' ') if u.last_login_at else 'Never' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin.toggle_active', user_id=u.id) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn ghost small" type="submit">{{ 'Deactivate' if u.is_active else 'Activate' }}</button>
+        </form>
+        <form method="post" action="{{ url_for('admin.reset_password', user_id=u.id) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn ghost small" type="submit">Reset password</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}
